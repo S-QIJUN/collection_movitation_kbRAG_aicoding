@@ -1,0 +1,27 @@
+spring:
+  datasource:
+    url: jdbc:h2:mem:collection-kb-test;MODE=MySQL;DB_CLOSE_DELAY=-1
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+  h2:
+    console:
+      enabled: false
+
+app:
+  ai:
+    api-key: test-key
+    model: deepseek-chat
+    max-search-candidates: 8
+  embedding:
+    enabled: false
+    model: qwen3-embedding:4b
+    dimensions: 2560
+
+logging:
+  level:
+    root: WARN
+    com.liuyin.kb: INFO

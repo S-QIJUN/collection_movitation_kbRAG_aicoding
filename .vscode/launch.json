@@ -1,0 +1,22 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "type": "java",
+      "name": "Backend: CollectionMotivationApplication",
+      "request": "launch",
+      "mainClass": "com.liuyin.kb.CollectionMotivationApplication",
+      "projectName": "collection-motivation-kb",
+      "env": {
+        "DEEPSEEK_API_KEY": "${env:DEEPSEEK_API_KEY}"
+      }
+    },
+    {
+      "type": "chrome",
+      "name": "Frontend: Chrome",
+      "request": "launch",
+      "url": "http://127.0.0.1:5173",
+      "webRoot": "${workspaceFolder}/frontend"
+    }
+  ]
+}

@@ -1,0 +1,64 @@
+server:
+  address: 127.0.0.1
+  port: 8080
+  error:
+    include-message: never
+
+spring:
+  application:
+    name: collection-motivation-kb
+  datasource:
+    # Local defaults. Override with DB_URL / DB_USERNAME / DB_PASSWORD outside this machine.
+    url: "${DB_URL:jdbc:mysql://127.0.0.1:3306/collection_kb?createDatabaseIfNotExist=true&useUnicode=true&characterEncoding=utf8&connectionCollation=utf8mb4_unicode_ci&serverTimezone=UTC&useSSL=false&allowPublicKeyRetrieval=true}"
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    username: ${DB_USERNAME:root}
+    password: ${DB_PASSWORD:S15620050869}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: update
+    properties:
+      hibernate:
+        jdbc:
+          time_zone: UTC
+  jackson:
+    default-property-inclusion: non_null
+    serialization:
+      write-dates-as-timestamps: false
+
+app:
+  ai:
+    base-url: https://api.deepseek.com
+    api-key: ${DEEPSEEK_API_KEY:}
+    model: deepseek-chat
+    connect-timeout: 15s
+    read-timeout: 60s
+    max-search-candidates: 10
+  embedding:
+    enabled: ${EMBEDDING_ENABLED:true}
+    startup-backfill: ${EMBEDDING_STARTUP_BACKFILL:true}
+    base-url: ${EMBEDDING_BASE_URL:http://127.0.0.1:11434}
+    model: ${EMBEDDING_MODEL:qwen3-embedding:4b}
+    dimensions: ${EMBEDDING_DIMENSIONS:2560}
+    connect-timeout: 5s
+    read-timeout: 120s
+    keep-alive: 30m
+    batch-size: 16
+    lexical-candidates: 20
+    semantic-candidates: 20
+    semantic-weight: 0.7
+    lexical-weight: 0.3
+    rrf-k: 60
+    query-instruction: "为下面的问题寻找最相关的个人收藏，重点关注收藏动机和使用场景："
+  cors:
+    allowed-origins:
+      - http://localhost:5173
+      - http://127.0.0.1:5173
+      - http://localhost:4173
+      - http://127.0.0.1:4173
+
+logging:
+  level:
+    root: INFO
+    com.liuyin.kb: INFO
+    org.hibernate.SQL: WARN
